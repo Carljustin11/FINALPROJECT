@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Quiz Game - Login</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<!-- LOGIN CONTAINER -->
+<div class="container" id="container">
+
+<!-- Sign Up Form -->
+<div class="form-container sign-up-container">
+  <form id="signupForm">
+    <h1>Create Account</h1>
+    <div class="social-container">
+      <!-- Google Sign-In -->
+      <div id="g_id_onload"
+           data-client_id="723294447600-le503v7eqd8e7abpo56rofbv8dh16tt2.apps.googleusercontent.com"
+           data-callback="handleCredentialResponse"
+           data-auto_prompt="false"
+           data-itp_support="true">
+      </div>
+
+      <!-- Visible Font Awesome icon -->
+      <a href="#" id="customGoogleBtn"><i class="fab fa-google"></i></a>
+
+      <!-- Google account creation link -->
+      <div class="google-account-text">
+        <span>No Google account?</span>
+        <a href="https://accounts.google.com/signup" target="_blank" class="google-create-link">
+          Create one here
+        </a>
+      </div>
+    </div>
+    
+    <span>or use your email</span>
+    
+    <input type="text" id="signupName" placeholder="Name" required>
+    <input type="email" id="signupEmail" placeholder="Email" required>
+    
+    <!-- Password field with requirements popup -->
+    <div class="password-container">
+      <input type="password" id="signupPassword" placeholder="Password" required>
+      
+      <!-- Password requirements popup -->
+      <div id="passwordRequirements" class="password-requirements hidden">
+        <h4>🔒 Password must contain:</h4>
+        <ul>
+          <li id="reqLength">❌ 6 characters minimum</li>
+          <li id="reqUppercase">❌ 1 uppercase letter (A-Z)</li>
+          <li id="reqSymbol">❌ 1 symbol (!@#$%^&*)</li>
+        </ul>
+        <div style="font-size: 11px; color: #ccc; margin-top: 8px; text-align: left;">
+          Example: Test123!
+        </div>
+      </div>
+    </div>
+    
+    <button type="submit" id="signupBtn">SIGN UP</button>
+  </form>
+</div>
+
+<!-- Sign In Form -->
+<div class="form-container sign-in-container">
+  <form id="signinForm">
+    <h1>Sign in</h1>
+    <div class="social-container">
+      <!-- Google Sign-In -->
+      <div id="g_id_onload"
+           data-client_id="723294447600-le503v7eqd8e7abpo56rofbv8dh16tt2.apps.googleusercontent.com"
+           data-callback="handleCredentialResponse"
+           data-auto_prompt="false"
+           data-itp_support="true">
+      </div>
+
+      <!-- Visible Font Awesome icon -->
+      <a href="#" id="customGoogleBtn2"><i class="fab fa-google"></i></a>
+
+      <!-- Google account creation link -->
+      <div class="google-account-text">
+        <span>No Google account?</span>
+        <a href="https://accounts.google.com/signup" target="_blank" class="google-create-link">
+          Create one here
+        </a>
+      </div>
+    </div>
+    
+    <span>or use your account</span>
+    
+    <input type="email" id="signinEmail" placeholder="Email" required>
+    <input type="password" id="signinPassword" placeholder="Password" required>
+    <a href="forgot_password.html" class="forgot-link">Forgot Password?</a>
+    <button type="submit">SIGN IN</button>
+  </form>
+</div>
+
+<!-- Overlay Panels -->
+<div class="overlay-container">
+  <div class="overlay">
+    <div class="overlay-panel overlay-left">
+      <h1>Welcome Back!</h1>
+      <p>Please login with your personal info</p>
+      <button class="ghost" id="signIn">SIGN IN</button>
+    </div>
+    <div class="overlay-panel overlay-right">
+      <h1>Hello, Friend!</h1>
+      <p>Enter your details and start your journey</p>
+      <button class="ghost" id="signUp">SIGN UP</button>
+    </div>
+  </div>
+</div>
+
+</div> <!-- Close container -->
+
+<!-- LOGIN SUCCESS ANIMATION -->
+<div id="loginAnimation" class="hidden" style="
+  position:fixed;
+  top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.7);
+  display:flex; justify-content:center; align-items:center;
+  color:#fff; font-size:32px; flex-direction:column;
+  z-index:9999; transition: opacity 0.5s;
+">
+  <div id="animationText">Welcome 👋</div>
+  <div style="margin-top:20px;" class="spinner"></div>
+</div>
+
+<!-- QUIZ GAME -->
+<div class="quiz-container" id="quiz" style="
+  width:100%;
+  height:100vh;
+  display:none;
+  flex-direction:row;
+  font-family:'Segoe UI', sans-serif;
+">
+
+  <!-- SIDE NAVIGATION -->
+  <div id="sideNav" style="
+    width:35%;
+    min-width:280px;
+    background: linear-gradient(180deg,#141e30,#243b55);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    padding:30px;
+    box-shadow: 5px 0 20px rgba(0,0,0,0.3);
+  ">
+    <!-- PROFILE SECTION -->
+    <div id="profileSection" style="
+      text-align:center;
+      margin-bottom:40px;
+    ">
+      <div style="
+        width:80px;
+        height:80px;
+        border-radius:50%;
+        background:#fff;
+        margin:0 auto 15px;
+      "></div>
+      <h2 id="sidebarUsername">Player</h2>
+    </div>
+    
+    <h2 style="text-align:center;">DASHBOARD</h2>
+    <button onclick="showHome()" class="sideBtn">HOME</button>
+    <button onclick="showGameMechanics()" class="sideBtn">GAME MECHANICS</button>
+    <button onclick="showGameMenu()" class="sideBtn">GAME</button>
+    <button onclick="showHistory()" class="sideBtn">HISTORY</button>
+    <button onclick="showStats()" class="sideBtn">STATS</button>
+    <button onclick="showLeaderboard()" class="sideBtn">LEADERBOARD</button>
+
+    <div style="margin-top:auto;">
+      <button onclick="openLogoutConfirm()" style="background:#ff4d4d;">Logout</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div id="mainContent" style="
+    flex:1;
+    padding:60px;
+    overflow-y:auto;
+    background:linear-gradient(120deg,#0D1B2A 0%,#0D1B2A 100%);
+  "></div>
+
+  <!-- CONFIRM MODAL -->
+  <div id="confirmModal" class="hidden" style="
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+  ">
+    <div style="
+      background:#fff;
+      padding:30px;
+      border-radius:15px;
+      width:350px;
+      text-align:center;
+      animation: fadeInModal 0.3s ease;
+    ">
+      <h2 id="confirmTitle" style="margin-bottom:15px;">Confirm</h2>
+      <p id="confirmText" style="margin-bottom:20px;"></p>
+      <div style="display:flex; justify-content:space-between;">
+        <button onclick="closeConfirm()" style="
+          flex:1;
+          margin-right:10px;
+          padding:10px;
+          border:none;
+          border-radius:10px;
+          background:#ccc;
+          cursor:pointer;
+          font-weight:bold;
+        ">
+          NO
+        </button>
+        <button onclick="confirmStartGame()" style="
+          flex:1;
+          padding:10px;
+          border:none;
+          border-radius:10px;
+          background:#ff758c;
+          color:#fff;
+          cursor:pointer;
+          font-weight:bold;
+        ">
+          YES
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
